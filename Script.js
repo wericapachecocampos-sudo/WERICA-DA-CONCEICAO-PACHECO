@@ -59,3 +59,114 @@ function validarNascimento(valor) {
   if (ano < 1900) return "Informe um ano a partir de 1900.";
   return "";
 }
+function validarCPF(valor) {
+  const cpf = somenteDigitos(valor);
+  if (!cpf) return "Informe seu CPF.";
+  if (cpf.length !== 11) return "O CPF deve ter 11 dígitos.";
+  if (/^(\d)\1{10}$/.test(cpf)) return "CPF inválido.";
+
+  const calcularDigito = (base) => {
+    let soma = 0;
+    for (let i = 0; i < base.length; i++) {
+      soma += Number(base[i]) * (base.length + 1 - i);
+    }
+    const resto = (soma * 10) % 11;
+    return resto === 10 ? 0 : resto;
+  };
+
+  const d1 = calcularDigito(cpf.slice(0, 9));
+  const d2 = calcularDigito(cpf.slice(0, 10));
+
+  if (d1 !== Number(cpf[9]) || d2 !== Number(cpf[10])) return "CPF inválido.";
+  return "";
+}
+
+function validarSexo(valor) {
+  return valor ? "" : "Selecione uma opção.";
+}
+
+function validarEmail(valor) {
+  const email = valor.trim();
+  if (!email) return "Informe seu e-mail.";
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!regex.test(email)) return "Informe um e-mail válido.";
+  return "";
+}
+
+function validarTelefone(valor) {
+  const tel = somenteDigitos(valor);
+  if (!tel) return "Informe seu telefone.";
+  if (tel.length < 10 || tel.length > 11) return "Informe DDD + número.";
+
+  const ddd = Number(tel.slice(0, 2));
+  if (ddd < 11 || ddd > 99) return "DDD inválido.";
+  if (tel.length === 11 && tel[2] !== "9") return "Celular deve começar com 9.";
+  return "";
+}
+
+const validadores = {
+  nome: validarNome,
+  nascimento: validarNascimento,
+  cpf: validarCPF,
+  sexo: validarSexo,
+  email: validarEmail,
+  telefone: validarTelefone,
+};
+
+/* ---------- Exibição de erros ---------- */
+function mostrarResultado(nome, mensagem) {
+  const campo = campos[nome];
+  const span = document.getElementById(`erro-${nome}`);
+
+  span.textContent = mensagem;
+  campo.classList.toggle("invalid", Boolean(mensagem));
+  campo.classList.toggle("valid", !mensagem);
+  campo.setAttribute("aria-invalid", mensagem ? "true" : "false");
+}
+
+function validarCampo(nome) {
+  const mensagem = validadores[nome](campos[nome].value);
+  mostrarResultado(nome, mensagem);
+  return !mensagem;
+}
+
+/* Valida ao sair do campo; depois que já houve erro, revalida enquanto digita */
+Object.keys(campos).forEach((nome) => {
+  const campo = campos[nome];
+
+  campo.addEventListener("blur", () => validarCampo(nome));
+  campo.addEventListener("input", () => {
+    sucesso.classList.remove("show");
+    if (campo.classList.contains("invalid")) validarCampo(nome);
+  });
+  campo.addEventListener("change", () => validarCampo(nome));
+});
+
+/* ---------- Envio ---------- */
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const resultados = Object.keys(campos).map((nome) => validarCampo(nome));
+  const tudoValido = resultados.every(Boolean);
+
+  if (!tudoValido) {
+    sucesso.classList.remove("show");
+    const primeiroInvalido = form.querySelector(".invalid");
+    if (primeiroInvalido) primeiroInvalido.focus();
+    return;
+  }
+
+  const dados = Object.fromEntries(
+    Object.entries(campos).map(([nome, campo]) => [nome, campo.value.trim()])
+  );
+  console.log("Dados válidos:", dados);
+
+
+
+  sucesso.classList.add("show");
+  form.reset();
+  Object.values(campos).forEach((campo) => {
+    campo.classList.remove("valid", "invalid");
+    campo.removeAttribute("aria-invalid");
+  });
+});

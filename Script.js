@@ -1,3 +1,15 @@
+const form = document.getElementById("form");
+const sucesso = document.getElementById("sucesso");
+
+const campos = {
+  nome: document.getElementById("nome"),
+  nascimento: document.getElementById("nascimento"),
+  cpf: document.getElementById("cpf"),
+  sexo: document.getElementById("sexo"),
+  email: document.getElementById("email"),
+  telefone: document.getElementById("telefone"),
+};
+
 const somenteDigitos = (valor) => valor.replace(/\D/g, "");
 
 function mascaraData(valor) {
@@ -88,7 +100,7 @@ function validarSexo(valor) {
 function validarEmail(valor) {
   const email = valor.trim();
   if (!email) return "Informe seu e-mail.";
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const regex =  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ ;
   if (!regex.test(email)) return "Informe um e-mail válido.";
   return "";
 }

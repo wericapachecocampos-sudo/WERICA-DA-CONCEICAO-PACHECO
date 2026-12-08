@@ -256,20 +256,8 @@ left: 712px;
   font-weight: 500;
   font-size: 16px; 
  }
-@media (max-width: 900px) {
-  .container {
-    flex-direction: column;
-  }
 
-  .form-container {
-    padding: 32px 24px 40px;
-  }
 
-  .image-container {
-    gap: 40px;
-    padding: 40px 24px;
-  }
-}
 
 
 

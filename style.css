@@ -162,6 +162,14 @@ select {
   align-items: flex-start;
   gap: 16px;
   margin-top: 40px;
+  font-family: "Poppins";
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color:#57534E;
+
 }
 
 .terms input[type="checkbox"] {

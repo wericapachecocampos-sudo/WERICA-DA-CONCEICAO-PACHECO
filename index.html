@@ -6,6 +6,7 @@
     <title>Formulário</title>
   <link rel="stylesheet" href="style.css">
 </head>
+    <body>
   <main class="container">
             <section class="form-container">
                  <h1>Formulário de Inscrição</h1>
@@ -57,16 +58,28 @@
        </div>
                     
     
- <input type="checkbox" id="aceito" name="termos" value="sim">
-     <label for="aceito">Declaro que li e concordo com os Termos e Condições e com a Politica de Privacidade</label>
+  <div class=" terms">
+            <input type="checkbox" id="termos" name="termos" required />
+    <label for="termos">Declaro que li e concordo com os <a href="#" >Termos e Condições</a> e com a <a href="#">Política de Privacidade</a></label>
+     </label>
+     </div>
 
     <div class="form-actions">
 
-         <button class="btn-cancelar">Cancelar</button>
+         <button type="button" class="btn-cancelar">Cancelar</button>
        
-        <button class="btn-submit">Fazer inscriçãos</button>
+        <button type="submit" class="btn-submit">Fazer inscriçãos</button>
     </div>
-<body>
+</section>
+<aside class="image-container">
+    <img src="assets/Ilustration.png" alt="Ilustraçao" class="ilustracao">
+    <img src="assets/logo-trilhas-inova.png" alt="Logo" class="logo">
+</aside>
+    <script src="script.js"></script>
+    
+
+
+        
     
 </body>
 </html>

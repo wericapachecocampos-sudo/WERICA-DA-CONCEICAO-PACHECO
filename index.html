@@ -20,6 +20,7 @@
             id="nome" 
             name="nome" required
             placeholder="Maria Silva" >
+        <span id="name-rule">O nome deve ter pelo menos 7 caracteres</span>
     
     
                   
@@ -29,13 +30,16 @@
             id="data" 
             name="data" required
             placeholder="06/05/2000">
-
+       <span id="date-rule">A data de nascimento deve ser válida e o participante deve ter pelo menos 18 anos</span> 
+        
         <label for="cpf">CPF:</label>
            <input 
             type="text" 
             id="cpf" 
             name="cpf" required
             placeholder="123.456.789-00">
+      <span id="cpf-rule">O CPF deve ser válido</span>
+                  
         <label for="genero">Gênero:</label>
            <select id="genero" name="genero" required>
             <option value="">Selecione</option>
@@ -49,12 +53,16 @@
             id="email" 
             name="email" required
             placeholder="daianesilva@gmail.com">
+        <span id="email-rule">Insira um endereço de e-mail válido</span>
+            
         <label for="telefone">Telefone:</label>
            <input 
             type="tel" 
             id="telefone" 
             name="telefone" required
             placeholder="(00) 00000-0000">
+       <span id="telefone-rule">Insira um número de telefone válido</span>
+                  
        </div>
                     
     
